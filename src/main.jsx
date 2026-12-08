@@ -117,7 +117,7 @@ function App() {
     {screen === 'home' && <section className="home-page">
       <div className="home-welcome">
         <div className="eyebrow">SLOW DOWN, POUR WELL</div>
-        <h1>嗨，今天也來沖一杯好咖啡吧！</h1>
+        <h1>嗨，今天也來沖一杯<span className="nowrap">好咖啡吧！</span></h1>
         <p className="lead">從一壺熱水開始，享受專屬於你的手沖時光。</p>
       </div>
       <div className="home-art">
@@ -161,8 +161,7 @@ function App() {
         <label className="field-label" htmlFor="dose">咖啡粉量 <span>DOSE</span></label>
         <div className="dose-control">
           <button aria-label="減少粉量" onClick={() => setDose((d) => Math.max(5, Number(d) - 1))}>−</button>
-          <input id="dose" type="number" min="5" max="40" value={dose} onChange={(e) => setDose(e.target.value)} />
-          <span>g</span>
+          <span className="dose-value"><input id="dose" type="number" min="5" max="40" value={dose} onChange={(e) => setDose(e.target.value)} /><span>g</span></span>
           <button aria-label="增加粉量" onClick={() => setDose((d) => Math.min(40, Number(d) + 1))}>＋</button>
         </div>
         <label className="field-label" htmlFor="bean">豆種／品名 <span>OPTIONAL</span></label>
